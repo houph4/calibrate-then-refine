@@ -17,6 +17,7 @@
 <p align="center">
   <strong><a href="docs/assets/demo.mp4">Video (2:00)</a></strong> &nbsp;·&nbsp;
   <strong><a href="#calibration-and-evaluation">Code</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://drive.google.com/file/d/1QDgOeLcosbti_4YjMK65FQufVTAON3oU/view?usp=sharing">Simulation assets</a></strong> &nbsp;·&nbsp;
   <strong><a href="#method">Method</a></strong> &nbsp;·&nbsp;
   <strong><a href="#experiments">Experiments</a></strong> &nbsp;·&nbsp;
   <strong><a href="#interactive-viewer">Interactive viewer</a></strong> &nbsp;·&nbsp;
@@ -65,7 +66,9 @@ The clips show grasp and transfer. The counts below each clip record successful 
 
 ### Simulation workcells
 
-The 20 MuJoCo workcells will be distributed separately through Google Drive. The [task summaries](results/workcells.csv) and [visual comparisons](docs/assets/workcells.png) are available here.
+[**Download workcells-mujoco-3.3.2.zip from Google Drive (646 MiB)**](https://drive.google.com/file/d/1QDgOeLcosbti_4YjMK65FQufVTAON3oU/view?usp=sharing)
+
+The archive contains 20 compiled MuJoCo 3.3.2 workcells and 1,280 paired trial states (64 per workcell). [Task summaries](results/workcells.csv) · [Visual comparisons](docs/assets/workcells.png)
 
 ## Calibration and evaluation
 
