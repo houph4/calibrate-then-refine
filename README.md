@@ -1,10 +1,10 @@
 <h1 align="center">Test-Time Dimensional Calibration of Approximate 3D Models for 6D Object Pose Estimation</h1>
 
 <p align="center">
-  <a href="https://orcid.org/0009-0008-9657-3036">Pihong Hou</a><sup>1</sup> &nbsp;·&nbsp;
-  <a href="https://orcid.org/0009-0008-4257-2919">Yongfang Zhang</a><sup>1,*</sup> &nbsp;·&nbsp;
+  Pihong Hou<sup>1</sup> &nbsp;·&nbsp;
+  Yongfang Zhang<sup>1,*</sup> &nbsp;·&nbsp;
   Wei Wang<sup>2</sup> &nbsp;·&nbsp; Wei Zhou<sup>2</sup> &nbsp;·&nbsp;
-  <a href="https://orcid.org/0009-0004-3104-2788">Boxuan Ye</a><sup>3</sup> &nbsp;·&nbsp;
+  Boxuan Ye<sup>3</sup> &nbsp;·&nbsp;
   Jiadong Tan<sup>1</sup>
 </p>
 
@@ -15,7 +15,6 @@
 </p>
 
 <p align="center">
-  <strong><a href="docs/assets/poster.pdf">Research poster</a></strong> &nbsp;·&nbsp;
   <strong><a href="docs/assets/demo.mp4">Video (2:00)</a></strong> &nbsp;·&nbsp;
   <strong><a href="#calibration-and-evaluation">Code</a></strong> &nbsp;·&nbsp;
   <strong><a href="#method">Method</a></strong> &nbsp;·&nbsp;
@@ -24,7 +23,7 @@
   <strong><a href="docs/assets/records.zip">Results &amp; verification</a></strong>
 </p>
 
-<a href="docs/assets/poster.png"><img src="docs/assets/teaser.png" width="100%" alt="T-LESS object 6 before and after calibration. Mean pose recall rises from 73.66% to 85.51%, simulated target completion from 23.77% to 70.04%, and pin assemblies from 11 to 28 out of 30."></a>
+<img src="docs/assets/teaser.png" width="100%" alt="T-LESS object 6 before and after calibration. Mean pose recall rises from 73.66% to 85.51%, simulated target completion from 23.77% to 70.04%, and pin assemblies from 11 to 28 out of 30.">
 
 **A model can fit the visible surface yet misplace a hidden contact point.** From one masked RGB-D image, we calibrate the dimensions of a nominal CAD model or an image-generated mesh and estimate its 6D pose. The pose estimator stays frozen.
 

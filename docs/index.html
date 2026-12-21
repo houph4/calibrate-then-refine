@@ -15,13 +15,13 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap mast">
 <a class="wordmark" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">Calibrate<span>Then</span>Refine</a>
-<nav aria-label="Sections"><a href="assets/poster.pdf">Poster ↗</a><a href="#method">Method</a><a href="#results">Results</a><a href="#robotics">Robotics</a><a href="#data">Data &amp; code</a></nav>
+<nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#robotics">Robotics</a><a href="#data">Data &amp; code</a></nav>
 <a class="watch" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg> Demo video</a>
 </div></header>
 <main id="main" class="wrap">
 <div class="heading">
 <h1>Test-Time Dimensional Calibration of<br> Approximate 3D Models for 6D Object Pose Estimation</h1>
-<div class="authors"><a href="https://orcid.org/0009-0008-9657-3036">Pihong Hou<sup>1</sup></a><a href="https://orcid.org/0009-0008-4257-2919">Yongfang Zhang<sup>1,*</sup></a><span>Wei Wang<sup>2</sup></span><span>Wei Zhou<sup>2</sup></span><a href="https://orcid.org/0009-0004-3104-2788">Boxuan Ye<sup>3</sup></a><span title="Faculty of Printing, Packaging Engineering and Digital Media Technology, Xi’an University of Technology">Jiadong Tan<sup>1</sup></span></div>
+<div class="authors"><span>Pihong Hou<sup>1</sup></span><span>Yongfang Zhang<sup>1,*</sup></span><span>Wei Wang<sup>2</sup></span><span>Wei Zhou<sup>2</sup></span><span>Boxuan Ye<sup>3</sup></span><span title="Faculty of Printing, Packaging Engineering and Digital Media Technology, Xi’an University of Technology">Jiadong Tan<sup>1</sup></span></div>
 <p class="institutes"><span><sup>1</sup>Xi’an University of Technology</span><span><sup>2</sup>Midea Group</span><span><sup>3</sup>Imperial College London</span></p>
 </div>
 <figure id="teaser">
@@ -128,7 +128,7 @@
 <section id="data"><div class="eyebrow">06 &nbsp; / &nbsp; Reproducibility</div>
 <h2>Data and code</h2><p class="intro">The source package includes the calibration pipeline and two evaluation scripts for nominal CAD and generated meshes. See REPRODUCE.md for the CUDA environment, WAPR weights and data layout. You can also verify 14 published aggregates on a CPU with Python 3.9 or later.</p>
 <div class="codebox"><code>python verify_results.py</code><button id="copy">Copy</button></div>
-<div class="links"><a class="watch" download href="assets/ctr-source.zip">Code &amp; evaluation ↓</a><a download href="assets/records.zip">Results &amp; checks ↓</a><a href="assets/poster.pdf">Research poster ↗</a><a href="assets/pipeline.png">Method figure ↗</a><a href="https://bop.felk.cvut.cz/datasets/">BOP datasets ↗</a></div>
+<div class="links"><a class="watch" download href="assets/ctr-source.zip">Code &amp; evaluation ↓</a><a download href="assets/records.zip">Results &amp; checks ↓</a><a href="assets/pipeline.png">Method figure ↗</a><a href="https://bop.felk.cvut.cz/datasets/">BOP datasets ↗</a></div>
 <details><summary>Abstract</summary><p id="abstract-text">Model-based six-degree-of-freedom (6D) pose estimation typically assumes accurate object dimensions. A single computer-aided design (CAD) model may represent several sizes, and meshes generated from images may lack metric scale. Under partial visibility, a pose adjustment can compensate for incorrect dimensions on the visible surface while displacing hidden points. We derive this displacement to first order and identify which scale changes a pose adjustment can absorb. Our method calibrates approximate models at test time without retraining. From a single masked color image and its depth map, we obtain candidate dimensions by depth registration. A frozen visual estimator recovers pose independently for each rescaled mesh. We rank the candidates by agreement with the depth map and mask, then jointly refine the selected pose and dimensions. The calibrated mesh supports subsequent rigid tracking. Experiments on five benchmark datasets show that our method improves 6D pose estimation with dimensionally mismatched CAD models. The gains extend to nonuniform scaling, different pretrained pose estimators, and image-generated meshes. Simulated and physical robot experiments further show that our method enables more reliable manipulation of objects of different sizes using a single nominal CAD model.</p></details>
 </section>
 <footer><div>Correspondence &nbsp;·&nbsp; <a href="mailto:xautzyf2023@163.com">Yongfang Zhang</a></div><a href="#top">Back to top ↑</a></footer>
