@@ -1,0 +1,175 @@
+{
+  "source": "Dataset-level pose AR at each input CAD scale, as reported in the manuscript. Values are in percent.",
+  "rows": [
+    {
+      "dataset": "LM-O",
+      "q": 0.85,
+      "WAPR": 67.72,
+      "WAPR24": 67.52,
+      "Scalar": 72.17,
+      "XYZ": 70.73,
+      "Rigid": 68.63,
+      "ScalarRigid": 76.34,
+      "Proposed": 84.32
+    },
+    {
+      "dataset": "LM-O",
+      "q": 1.0,
+      "WAPR": 80.06,
+      "WAPR24": 80.38,
+      "Scalar": 80.11,
+      "XYZ": 79.69,
+      "Rigid": 89.99,
+      "ScalarRigid": 89.6,
+      "Proposed": 87.72
+    },
+    {
+      "dataset": "LM-O",
+      "q": 1.15,
+      "WAPR": 72.67,
+      "WAPR24": 72.27,
+      "Scalar": 75.84,
+      "XYZ": 74.8,
+      "Rigid": 74.95,
+      "ScalarRigid": 80.7,
+      "Proposed": 85.92
+    },
+    {
+      "dataset": "T-LESS",
+      "q": 0.85,
+      "WAPR": 67.89,
+      "WAPR24": 68.6,
+      "Scalar": 78.76,
+      "XYZ": 74.4,
+      "Rigid": 61.09,
+      "ScalarRigid": 74.45,
+      "Proposed": 85.18
+    },
+    {
+      "dataset": "T-LESS",
+      "q": 1.0,
+      "WAPR": 89.97,
+      "WAPR24": 90.98,
+      "Scalar": 89.5,
+      "XYZ": 87.89,
+      "Rigid": 92.42,
+      "ScalarRigid": 91.47,
+      "Proposed": 89.17
+    },
+    {
+      "dataset": "T-LESS",
+      "q": 1.15,
+      "WAPR": 77.78,
+      "WAPR24": 77.7,
+      "Scalar": 81.85,
+      "XYZ": 80.18,
+      "Rigid": 74.6,
+      "ScalarRigid": 80.36,
+      "Proposed": 84.98
+    },
+    {
+      "dataset": "TUD-L",
+      "q": 0.85,
+      "WAPR": 82.12,
+      "WAPR24": 82.36,
+      "Scalar": 88.16,
+      "XYZ": 85.81,
+      "Rigid": 59.25,
+      "ScalarRigid": 70.01,
+      "Proposed": 96.66
+    },
+    {
+      "dataset": "TUD-L",
+      "q": 1.0,
+      "WAPR": 95.56,
+      "WAPR24": 95.47,
+      "Scalar": 95.55,
+      "XYZ": 95.3,
+      "Rigid": 98.12,
+      "ScalarRigid": 97.25,
+      "Proposed": 96.76
+    },
+    {
+      "dataset": "TUD-L",
+      "q": 1.15,
+      "WAPR": 85.96,
+      "WAPR24": 85.29,
+      "Scalar": 89.96,
+      "XYZ": 89.34,
+      "Rigid": 81.1,
+      "ScalarRigid": 87.3,
+      "Proposed": 96.21
+    },
+    {
+      "dataset": "IC-BIN",
+      "q": 0.85,
+      "WAPR": 58.65,
+      "WAPR24": 59.36,
+      "Scalar": 64.88,
+      "XYZ": 58.3,
+      "Rigid": 57.14,
+      "ScalarRigid": 64.76,
+      "Proposed": 70.82
+    },
+    {
+      "dataset": "IC-BIN",
+      "q": 1.0,
+      "WAPR": 77.34,
+      "WAPR24": 77.71,
+      "Scalar": 76.88,
+      "XYZ": 74.06,
+      "Rigid": 83.77,
+      "ScalarRigid": 82.66,
+      "Proposed": 79.39
+    },
+    {
+      "dataset": "IC-BIN",
+      "q": 1.15,
+      "WAPR": 69.34,
+      "WAPR24": 69.95,
+      "Scalar": 72.74,
+      "XYZ": 70.49,
+      "Rigid": 68.56,
+      "ScalarRigid": 73.56,
+      "Proposed": 77.38
+    },
+    {
+      "dataset": "YCB-V",
+      "q": 0.85,
+      "WAPR": 80.05,
+      "WAPR24": 80.19,
+      "Scalar": 83.81,
+      "XYZ": 79.2,
+      "Rigid": 61.09,
+      "ScalarRigid": 68.69,
+      "Proposed": 89.82
+    },
+    {
+      "dataset": "YCB-V",
+      "q": 1.0,
+      "WAPR": 92.47,
+      "WAPR24": 92.65,
+      "Scalar": 92.42,
+      "XYZ": 91.79,
+      "Rigid": 97.01,
+      "ScalarRigid": 95.03,
+      "Proposed": 90.9
+    },
+    {
+      "dataset": "YCB-V",
+      "q": 1.15,
+      "WAPR": 74.44,
+      "WAPR24": 75.14,
+      "Scalar": 79.16,
+      "XYZ": 76.43,
+      "Rigid": 70.65,
+      "ScalarRigid": 76.38,
+      "Proposed": 83.77
+    }
+  ],
+  "dimension_error_percent": {
+    "WAPR": 15.0,
+    "Scalar": 10.78,
+    "Proposed": 7.15
+  }
+}

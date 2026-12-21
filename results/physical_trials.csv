@@ -1,0 +1,7 @@
+method,scale_percent,seated,trials
+WAPR,80,1,10
+WAPR,100,10,10
+WAPR,120,0,10
+WAPR+Ours,80,10,10
+WAPR+Ours,100,9,10
+WAPR+Ours,120,9,10

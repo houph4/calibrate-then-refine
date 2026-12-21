@@ -1,0 +1,12 @@
+# Install a CUDA build of PyTorch, WAPR, nvdiffrast and the BOP toolkit separately.
+# See REPRODUCE.md for the versions and external assets.
+numpy>=1.26,<2
+scipy>=1.11
+trimesh>=4.9,<5
+Pillow>=10
+opencv-python>=4.8,<4.12
+kornia
+numba
+ninja
+open3d>=0.18
+

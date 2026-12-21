@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-Time Dimensional Calibration of Approximate 3D Models for 6D Object Pose Estimation</title>
+<meta name="description" content="Compare nominal and calibrated object models, inspect a single RGB-D observation and explore pose and manipulation results.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/outline.js"></script>
+<script defer src="scores.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap mast">
+<a class="wordmark" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">Calibrate<span>Then</span>Refine</a>
+<nav aria-label="Sections"><a href="assets/poster.pdf">Poster ↗</a><a href="#method">Method</a><a href="#results">Results</a><a href="#robotics">Robotics</a><a href="#data">Data &amp; code</a></nav>
+<a class="watch" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg> Demo video</a>
+</div></header>
+<main id="main" class="wrap">
+<div class="heading">
+<h1>Test-Time Dimensional Calibration of<br> Approximate 3D Models for 6D Object Pose Estimation</h1>
+<div class="authors"><a href="https://orcid.org/0009-0008-9657-3036">Pihong Hou<sup>1</sup></a><a href="https://orcid.org/0009-0008-4257-2919">Yongfang Zhang<sup>1,*</sup></a><span>Wei Wang<sup>2</sup></span><span>Wei Zhou<sup>2</sup></span><a href="https://orcid.org/0009-0004-3104-2788">Boxuan Ye<sup>3</sup></a><span title="Faculty of Printing, Packaging Engineering and Digital Media Technology, Xi’an University of Technology">Jiadong Tan<sup>1</sup></span></div>
+<p class="institutes"><span><sup>1</sup>Xi’an University of Technology</span><span><sup>2</sup>Midea Group</span><span><sup>3</sup>Imperial College London</span></p>
+</div>
+<figure id="teaser">
+<div class="hero">
+ <div class="technical">
+ <div class="object before"><img src="assets/nominal0.png" alt="Undersized T-LESS CAD geometry" id="cad0"><div class="dashline"><b>x = 75.99 mm</b></div></div>
+ <div class="object after"><img src="assets/calibrated0.png" alt="Same mesh with calibrated dimensions" id="cad1"><div class="dashline"><b>x = 91.05 mm</b></div></div>
+ <div class="scan">
+   <div class="wipe" id="pose">
+     <img src="assets/rgb.png" width="204" height="190" alt="Observed T-LESS object 6">
+     <svg viewBox="0 0 204 190" aria-hidden="true" class="silhouettes">
+       <g class="contour gold"><path/><path/></g>
+       <g class="contour green"><path/><path/></g>
+     </svg>
+     <span class="grip"></span><input aria-label="Compare nominal and calibrated projected contours" type="range" min="0" max="100" value="47">
+   </div>
+ </div>
+ </div>
+ <div class="legends">
+  <div class="before"><strong><i></i>Nominal CAD</strong><span><em>WAPR &nbsp;·&nbsp; </em>83.3% AR</span></div>
+  <div class="middle"><strong>RGB observation</strong><span>Drag to compare projections</span></div>
+  <div class="after"><strong><i></i>Calibrated CAD</strong><span><em>WAPR + Ours &nbsp;·&nbsp; </em>96.7% AR</span></div>
+ </div>
+</div>
+<figcaption class="captionbar"><span><b>T-LESS</b> &nbsp; / &nbsp; Scene 02 &nbsp; · &nbsp; Frame 209 &nbsp; · &nbsp; Object 06</span>
+<div class="chips" id="view" role="group" aria-label="Mesh viewpoint"><button aria-pressed="true">Oblique</button><button aria-pressed="false">Top</button><button aria-pressed="false">Side</button></div></figcaption>
+</figure>
+<p class="lead">A model can fit the visible surface yet misplace a hidden contact point. From a single RGB-D observation, we estimate the model’s dimensions and recover its 6D pose without retraining the pose estimator.</p>
+<section id="method">
+<div class="eyebrow">01 &nbsp; / &nbsp; Geometry</div>
+<h2>One visible face, different hidden surfaces</h2>
+<p class="intro">A translation can compensate for a thickness error at the front face. The back face still moves by the full thickness error. Change the model thickness below while keeping the observed face fixed.</p>
+<div class="mechanism">
+<div class="sketch">
+<svg viewBox="0 0 560 270" role="img" aria-label="Side view. The front face stays at the same depth while the center and hidden face shift.">
+<defs><pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0823f" stroke-width="2" opacity=".5"/></pattern></defs>
+<path d="M48 131 157 84M48 131 157 185" class="sight"/>
+<path d="M31 117H59V144H31Z M59 124 72 118V143L59 137Z" fill="none" stroke="#34495a" stroke-width="2.1"/>
+<text x="52" y="168" text-anchor="middle">Camera</text>
+<rect x="157" y="84" width="220" height="103" fill="#dceeea" stroke="#0a796e" stroke-width="2"/>
+<rect id="thickness" x="157" y="84" width="264" height="103" fill="url(#stripes)" stroke="#bd6b25" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M157 53V201" stroke="#142e43" stroke-width="2.5"/>
+<text x="157" y="40" text-anchor="middle">Observed face</text>
+<text x="377" y="40" text-anchor="middle">True back face</text>
+<path d="M377 53V200" stroke="#0a796e" stroke-width="2"/>
+<circle cx="267" cy="135.5" r="5" fill="#0a796e" stroke="white" stroke-width="1.3"/>
+<circle id="center" cx="289" cy="135.5" r="5" fill="#bf6b22" stroke="white" stroke-width="1.3"/>
+<path id="deltaLine" stroke="#b06622" stroke-width="1.8" fill="none"/>
+<text id="deltaLabel" y="244" fill="#9b551c" text-anchor="middle"></text>
+</svg>
+</div>
+<div class="equation"><p class="eyebrow">Illustrative cuboid &nbsp; / &nbsp; 100 mm</p>
+<div class="sliderline"><label for="scale">Model thickness</label><output id="thickLabel" for="scale"></output></div>
+<input type="range" id="scale" min="60" max="140" value="120" step="1">
+<div class="ruler"><span>60 mm</span><span>100 mm</span><span>140 mm</span></div>
+<div class="errors"><div>Center shift<strong id="centerError"></strong></div><div>Back-face shift<strong id="rearError"></strong></div></div>
+<button class="plain" id="reset">Reset example ↺</button>
+</div>
+</div>
+<h3>Test-time calibration</h3>
+<div class="method-grid">
+<div><b>01</b><h4>Propose dimensions</h4><p>Register the model to the observed depth. Uniform and axis-wise fits generate candidate dimensions in the original model frame.</p></div>
+<div><b>02</b><h4>Re-estimate pose</h4><p>Run the same frozen estimator on each rescaled mesh. Rank the resulting pairs using depth agreement, mask coverage and free space.</p></div>
+<div><b>03</b><h4>Refine and transfer</h4><p>Jointly refine pose and scale. Transform grasp contacts, support points and bore centers using the calibrated geometry.</p></div>
+</div>
+<details><summary>View the full method diagram</summary><a href="assets/pipeline.png"><img class="full" loading="lazy" src="assets/pipeline.png" alt="Candidate generation, frozen pose inference and joint refinement"></a></details>
+</section>
+<section id="results">
+<div class="eyebrow">02 &nbsp; / &nbsp; Evaluation</div>
+<h2>Pose recall across five benchmarks</h2>
+<p class="intro">We vary the dimensions of the input CAD model while keeping the image and mask fixed. Compare WAPR-12 with and without calibration, or select 1.00× to inspect the correctly sized control.</p>
+<div id="chart">
+<div class="charthead"><strong>Pose average recall (%) ↑</strong><div class="chips" id="condition" role="group" aria-label="CAD scale"><button aria-pressed="true">±15% mean</button><button aria-pressed="false">0.85×</button><button aria-pressed="false">1.00×</button><button aria-pressed="false">1.15×</button></div></div>
+<div id="bars" aria-live="polite"></div>
+<p class="cap" id="chartNote"></p>
+</div>
+<details><summary>Compare CAD projections and depth residuals</summary><a href="assets/comparisons.png"><img class="full" src="assets/comparisons.png" loading="lazy" alt="WAPR, uniform scale and calibrated pose under 0.85× CAD scale"></a></details>
+</section>
+<section id="generated">
+<div class="eyebrow">03 &nbsp; / &nbsp; Generated meshes</div>
+<h2>From an image to a metric reference</h2>
+<p class="intro">A generated mesh can reproduce the shape of an object at an incorrect scale. We use the span of its observed depth points to extend the scale search. Drag across these supermarket scenes to inspect the projected contours.</p>
+<div class="charthead"><strong id="viewTitle">Oranges &amp; avocados</strong><div class="chips" id="scene" role="group" aria-label="Supermarket scene"><button aria-pressed="false">Drinks I</button><button aria-pressed="false">Drinks II</button><button aria-pressed="false">Apples</button><button aria-pressed="true">Oranges</button></div></div>
+<div class="wipe wide" id="market"><img src="assets/scene-3-after.png" alt="Projected contours after calibration" id="sceneAfter"><img src="assets/scene-3-before.png" alt="Baseline contours" id="sceneBefore"><span class="grip"></span><input aria-label="Compare supermarket pose projections" type="range" min="0" max="100" value="47"></div>
+<div class="scene-foot"><span class="before"><i></i>WAPR</span><span id="sceneVals" aria-live="polite"></span><span class="after"><i></i>WAPR + Ours</span></div>
+<p class="cap">Per-view silhouette intersection over union (IoU) and median absolute depth residual measure the fit to the visible object. The TUD-L comparison below evaluates rigid pose against the reference CAD frame.</p>
+<details><summary>Inspect all eight TUD-L reconstruction settings</summary><div class="scroll"><table id="meshTable"></table></div><p class="cap">600 target observations per setting. Pose recall improves for all four RGB inputs and two of four RGB-D inputs. Joint refinement improves mean visible-surface recall over candidate selection, while mean rigid-pose recall decreases from 67.78% to 67.17%.</p></details>
+</section>
+<section id="robotics">
+<div class="eyebrow">04 &nbsp; / &nbsp; Manipulation</div>
+<h2>One nominal model, three workpiece sizes</h2>
+<p class="intro">The Unitree G1 places a workpiece over a fixed pin. We vary the initial position and count a trial as successful when the workpiece seats on the fixture.</p>
+<div class="robotgrid">
+<figure><a href="assets/assembly.png"><img src="assets/assembly-strip.png" loading="lazy" alt="Unitree G1 grasp, transfer and insertion with three workpiece sizes"></a></figure>
+<div><h4>Successful assemblies</h4><div id="pins"></div>
+<p class="cap">Ten trials per size and method. The improvement comes from the smaller and larger parts.</p></div>
+</div>
+<details><summary>Explore 20 simulated tasks &nbsp; · &nbsp; 5,120 targets per method</summary><p>With a common controller, the share of completed targets rises from 23.77% to 70.04%. Each workcell has 64 paired episodes with four scheduled targets per episode.</p><div class="scroll"><table id="tasks"></table></div><a href="assets/workcells.png">View simulation frames ↗</a><p class="cap">The MuJoCo workcells will be distributed separately through Google Drive.</p></details>
+</section>
+<section id="video"><div class="eyebrow">05 &nbsp; / &nbsp; Video</div><h2>Experiments in motion</h2>
+<video id="film" playsinline controls preload="metadata" poster="assets/preview.jpg" aria-label="Two-minute research demonstration"><source src="assets/demo.mp4" type="video/mp4"> <a href="assets/demo.mp4">Download the demonstration</a></video>
+<div class="chapters"><button data-at="0">00:00 &nbsp; Overview</button><button data-at="30">00:30 &nbsp; Meshes</button><button data-at="46">00:46 &nbsp; Tracking</button><button data-at="56">00:56 &nbsp; Assembly</button><button data-at="68">01:08 &nbsp; Simulation</button><a href="assets/demo.mp4" download>MP4 ↓</a></div>
+</section>
+<section id="data"><div class="eyebrow">06 &nbsp; / &nbsp; Reproducibility</div>
+<h2>Data and code</h2><p class="intro">The source package includes the calibration pipeline and two evaluation scripts for nominal CAD and generated meshes. See REPRODUCE.md for the CUDA environment, WAPR weights and data layout. You can also verify 14 published aggregates on a CPU with Python 3.9 or later.</p>
+<div class="codebox"><code>python verify_results.py</code><button id="copy">Copy</button></div>
+<div class="links"><a class="watch" download href="assets/ctr-source.zip">Code &amp; evaluation ↓</a><a download href="assets/records.zip">Results &amp; checks ↓</a><a href="assets/poster.pdf">Research poster ↗</a><a href="assets/pipeline.png">Method figure ↗</a><a href="https://bop.felk.cvut.cz/datasets/">BOP datasets ↗</a></div>
+<details><summary>Abstract</summary><p id="abstract-text">Model-based six-degree-of-freedom (6D) pose estimation typically assumes accurate object dimensions. A single computer-aided design (CAD) model may represent several sizes, and meshes generated from images may lack metric scale. Under partial visibility, a pose adjustment can compensate for incorrect dimensions on the visible surface while displacing hidden points. We derive this displacement to first order and identify which scale changes a pose adjustment can absorb. Our method calibrates approximate models at test time without retraining. From a single masked color image and its depth map, we obtain candidate dimensions by depth registration. A frozen visual estimator recovers pose independently for each rescaled mesh. We rank the candidates by agreement with the depth map and mask, then jointly refine the selected pose and dimensions. The calibrated mesh supports subsequent rigid tracking. Experiments on five benchmark datasets show that our method improves 6D pose estimation with dimensionally mismatched CAD models. The gains extend to nonuniform scaling, different pretrained pose estimators, and image-generated meshes. Simulated and physical robot experiments further show that our method enables more reliable manipulation of objects of different sizes using a single nominal CAD model.</p></details>
+</section>
+<footer><div>Correspondence &nbsp;·&nbsp; <a href="mailto:xautzyf2023@163.com">Yongfang Zhang</a></div><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

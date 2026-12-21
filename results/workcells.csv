@@ -1,0 +1,21 @@
+workcell,WAPR,Scalar_WAPR,Ours,scheduled_per_method
+Pick-place,63,103,218,256
+Locating pin,60,63,199,256
+Window feeding,62,60,151,256
+Cabinet stowing,65,62,92,256
+Gravity loading,67,68,171,256
+Bin picking,65,118,203,256
+Slot extraction,123,139,255,256
+Datum clamping,64,63,182,256
+Two-arm transport,0,1,145,256
+Handle hanging,64,63,140,256
+Two-arm handover,59,64,202,256
+Twin-pin mating,59,52,96,256
+Reorient-stand,70,70,246,256
+Guided pushing,123,123,199,256
+Moving carrier,55,79,256,256
+Size gauging,86,102,232,256
+Tight packing,4,36,49,256
+Turnover-regrasp,46,3,201,256
+Hold-insert-return,1,10,141,256
+Container nesting,81,217,208,256

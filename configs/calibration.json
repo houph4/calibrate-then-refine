@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "distance_gate_diameter": 0.15,
+    "front_facing_only": true,
+    "iterations": 20,
+    "line_search_fractions": [
+      1.0,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "lstsq_rcond": 1e-06,
+    "max_rotation_step_deg": 10.0,
+    "max_scale_step_ratio": 1.1,
+    "max_translation_step_diameter": 0.1,
+    "minimum_correspondences": 30,
+    "minimum_distance_gate_m": 0.01,
+    "model_surface_points": 30000,
+    "observed_points": 1500,
+    "sample_seed": 0,
+    "stop_step_norm": 1e-06,
+    "trim_fraction": 0.7
+  },
+  "geometry_extra": {
+    "dimensionless_damping": 0.001,
+    "huber_m": 0.002
+  },
+  "scale_solver_bounds": [
+    0.5,
+    2.0
+  ],
+  "scale_failure_fallback": 1.0,
+  "metric_units": "CAD millimeters, internal meters, output t_mm"
+}
